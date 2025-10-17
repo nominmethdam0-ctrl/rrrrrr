@@ -8,7 +8,6 @@ push:
 jobs:
 build:
     runs-on: ubuntu-latest
-
     steps:
     - name: Checkout Code
         uses: actions/checkout@v4
@@ -19,20 +18,20 @@ build:
         java-version: '17'
         distribution: 'temurin'
 
-    - name: Grant execute permission for MavenW
-        run: chmod +x ./mvnw
+    - name: Grant execute permission for Gradlew
+        run: chmod +x ./gradlew
 
-    - name: Build JAR with Maven
-        run: ./mvnw clean package
+    - name: Build JAR with Gradle
+        run: ./gradlew clean build
 
     - name: List files after build
-        run: ls -al target
+        run: ls -al build/libs
 
     - name: Upload JAR as Artifact
         uses: actions/upload-artifact@v4
         with:
         name: jar-file
-        path: "target/name-version.jar" # <----------------------- Use you jar name here
+        path: "build/libs/name-version.jar" # <----------------------- Use you jar name here
 
 deploy:
     runs-on: ubuntu-latest
@@ -50,11 +49,10 @@ deploy:
         host: ${{ secrets.VPS_HOST }}
         username: ${{ secrets.VPS_USER }}
         key: ${{ secrets.VPS_SSH_KEY }}
-        port: ${{ secrets.VPS_PORT }} # Usually 22
+        port: ${{ secrets.VPS_PORT }}
 
         source: "name-version.jar" # <------------------- Use your jar name
         target: "/home/ubuntu/my_folder" # <-------------- folder name in vps
-
     - name: SSH into VPS and Start Application
         uses: appleboy/ssh-action@v0.1.6
         with:
@@ -62,5 +60,5 @@ deploy:
         username: ${{ secrets.VPS_USER }}
         key: ${{ secrets.VPS_SSH_KEY }}
         port: ${{ secrets.VPS_PORT }}
-        script: |
+        script: | 
             /home/ubuntu/my_folder/my_app_starter.sh # <----------------- folder name and script name
