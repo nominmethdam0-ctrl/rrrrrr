@@ -60,5 +60,3 @@ deploy:
         username: ${{ secrets.VPS_USER }}
         key: ${{ secrets.VPS_SSH_KEY }}
         port: ${{ secrets.VPS_PORT }}
-        script: | 
-            /home/ubuntu/my_folder/my_app_starter.sh # <----------------- folder name and script name
